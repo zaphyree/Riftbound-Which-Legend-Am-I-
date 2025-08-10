@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Which Riftbound Legend Fits You?</title>
+<style>
+  /* Reset & base */
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #2e1a47;
+    color: #d1c4e9;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  a {
+    color: #9575cd;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  main {
+    flex: 1 0 auto;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 6px;
+    color: #b39ddb;
+    user-select: none;
+  }
+  .intro {
+    max-width: 600px;
+    margin: 0 auto 32px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #c5bae8;
+    text-align: center;
+  }
+
+  form fieldset {
+    border: 1.5px solid #7e57c2;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    padding: 14px 20px;
+  }
+  form legend {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .options {
+    margin-top: 10px;
+  }
+  .option-label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .option-label input[type="radio"] {
+    margin-right: 12px;
+    accent-color: #9575cd;
+    cursor: pointer;
+  }
+  button {
+    background-color: #7e57c2;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 14px 28px;
+    margin: 0 10px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #7e57c2;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #9c74db;
+  }
+  .buttons-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  /* Results */
+  #results {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .result-item {
+    display: flex;
+    align-items: center;
+    background: #3b2d60;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 12px #7e57c2;
+    user-select: none;
+  }
+  .result-item img {
+    width: 64px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 6px;
+    background-color: #1a1333;
+    margin-right: 22px;
+    flex-shrink: 0;
+  }
+  .result-text {
+    flex-grow: 1;
+  }
+  .result-name {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #e3d7ff;
+    margin-bottom: 4px;
+  }
+  .result-percent {
+    font-size: 1rem;
+    color: #b39ddb;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #1f1441;
+    padding: 18px 12px;
+    color: #a393c2;
+    font-size: 0.9rem;
+    text-align: center;
+    user-select: none;
+  }
+  .socials {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b39ddb;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .social-link svg {
+    width: 22px;
+    height: 22px;
+    fill: #b39ddb;
+  }
+  .social-link:hover {
+    color: #d1c4e9;
+  }
+  .social-link:hover svg {
+    fill: #d1c4e9;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .result-item {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .result-item img {
+      margin-bottom: 10px;
+      margin-right: 0;
+    }
+    .buttons-wrapper {
+      flex-direction: column;
+      gap: 16px;
+    }
+    button {
+      width: 100%;
+      max-width: 320px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <h1>Which Riftbound Legend Fits You?</h1>
+  <p class="intro">
+    Hello summoner! Have you also looked at all the many different legends but have no clue who fits you the most? Lucky for you this quiz exists now! Put in your answers and find your destiny!<br><br>By Me
+  </p>
+
+  <form id="quizForm" aria-label="Riftbound Legend Match Quiz">
+    <!-- Questions injected by JS -->
+  </form>
+
+  <div class="buttons-wrapper">
+    <button id="submitBtn" type="submit" form="quizForm">See my match</button>
+    <button id="resetBtn" type="button">Reset</button>
+  </div>
+
+  <section id="results" aria-live="polite" aria-atomic="true" style="display:none;">
+    <h2 style="text-align:center; color:#b39ddb; margin-bottom: 24px;">Your Riftbound Legend Match Results</h2>
+    <!-- Results injected by JS -->
+  </section>
+</main>
+
+<footer>
+  <div>Images sourced from official Riftbound cards at Piltover Archive.</div>
+  <div class="socials" aria-label="Social links">
+    <a class="social-link" href="https://discord.com/users/Zxldq" target="_blank" rel="noopener noreferrer" aria-label="Discord - Zxldq">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C2.0869 9.0458 1.5 13.5799 1.5 18.0578a.12.12 0 00.0412.092c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.077.077 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.0766.0766 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0786-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0814.0095c.12.099.246.1981.3727.2924a.077.077 0 01-.006.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.2275 1.9932a.076.076 0 00.0842.028c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.12.12 0 00.0408-.0919c0-4.4804-.5869-8.998-2.6313-13.6604a.061.061 0 00-.0312-.0286z"/></svg>
+      Discord: Zxldq
+    </a>
+    <a class="social-link" href="https://steamcommunity.com/id/Zxldq/" target="_blank" rel="noopener noreferrer" aria-label="Steam Profile - Zxldq">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.538 9.032c-.507 0-.95.366-1.042.847l-2.188 13.114a2.007 2.007 0 01-2.001 1.698c-1.068 0-1.82-.889-1.634-1.937l1.515-8.885a1.423 1.423 0 00-1.429-1.682c-.616 0-1.138.436-1.248 1.027l-1.457 8.84a2.01 2.01 0 01-2.006 1.713c-1.137 0-1.943-.98-1.7-2.076l2.295-13.574a1.452 1.452 0 011.31-1.169c1.354 0 2.345 1.276 2.098 2.599l-1.715 10.133a.824.824 0 001.243.854l8.016-5.255a1.426 1.426 0 000-2.401 1.415 1.415 0 00-.02-2.675z"/></svg>
+      Steam Profile
+    </a>
+  </div>
+  <div style="margin-top:12px;">&copy; 2025 by Me</div>
+</footer>
+
+<script>
+(() => {
+  // Legend data with image URLs from your provided links
+  const LEGENDS = [
+    { id: 'viego', name: 'Viego, the Ruined King', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-247.webp&w=1920&q=75' },
+    { id: 'ahri', name: 'Ahri, the Nine-Tailed Fox', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-249.webp&w=1920&q=75' },
+    { id: 'kayn', name: 'Kayn, Shadow Reaper', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-251.webp&w=1920&q=75' },
+    { id: 'camille', name: 'Camille, the Steel Shadow', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-253.webp&w=1920&q=75' },
+    { id: 'diana', name: 'Diana, Scorn of the Moon', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-255.webp&w=1920&q=75' },
+    { id: 'lucian', name: 'Lucian, the Purifier', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-257.webp&w=1920&q=75' },
+    { id: 'thresh', name: 'Thresh, the Chain Warden', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-259.webp&w=1920&q=75' },
+    { id: 'pyke', name: 'Pyke, the Bloodharbor Ripper', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-261.webp&w=1920&q=75' },
+    { id: 'zed', name: 'Zed, Master of Shadows', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-263.webp&w=1920&q=75' },
+    { id: 'riven', name: 'Riven, the Exile', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-265.webp&w=1920&q=75' },
+    { id: 'leesin', name: 'Lee Sin, the Blind Monk', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-267.webp&w=1920&q=75' },
+    { id: 'ahmous', name: 'Ahmous, the Desert Wind', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGN-269.webp&w=1920&q=75' },
+    { id: 'lucian2', name: 'Lucian, the Purifier (Alternate)', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGS-017.webp&w=1920&q=75' },
+    { id: 'ezreal', name: 'Ezreal, the Prodigal Explorer', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGS-019.webp&w=1920&q=75' },
+    { id: 'kaisa', name: 'Kai\'Sa, Daughter of the Void', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGS-021.webp&w=1920&q=75' },
+    { id: 'velkoz', name: 'Vel\'Koz, Eye of the Void', img: 'https://piltoverarchive.com/_next/image?url=https%3A%2F%2Fcdn.piltoverarchive.com%2Fcards%2FOGS-023.webp&w=1920&q=75' },
+  ];
+
+  // Tags assigned to each legend for scoring
+  const LEGEND_TAGS = {
+    viego: ['aggro', 'burst', 'melee', 'finisher'],
+    ahri: ['control', 'spell', 'tempo', 'ranged', 'trickster'],
+    kayn: ['melee', 'assassin', 'combo', 'burst', 'outplay'],
+    camille: ['melee', 'duelist', 'highskill', 'outplay'],
+    diana: ['melee', 'burst', 'finisher', 'spell'],
+    lucian: ['ranged', 'aggro', 'burst', 'tempo'],
+    thresh: ['support', 'control', 'cc', 'disrupt'],
+    pyke: ['melee', 'assassin', 'burst', 'stealth'],
+    zed: ['melee', 'assassin', 'burst', 'stealth', 'outplay'],
+    riven: ['melee', 'duelist', 'highskill', 'combo'],
+    leesin: ['melee', 'outplay', 'tactical', 'highskill'],
+    ahmous: ['melee', 'combo', 'control'],
+    lucian2: ['ranged', 'aggro', 'burst', 'tempo'],
+    ezreal: ['ranged', 'poke', 'control', 'tempo'],
+    kaisa: ['ranged', 'aggro', 'burst', 'tempo', 'highskill'],
+    velkoz: ['ranged', 'spell', 'control', 'poke']
+  };
+
+  // Questions with options mapped to tags
+  const QUESTIONS = [
+    {
+      text: "What's your ideal playstyle in a card game?",
+      options: [
+        { label: "Aggressive, fast-paced, overwhelming foes quickly", tags: ['aggro', 'burst', 'tempo'] },
+        { label: "Control and manipulation, carefully shaping the battlefield", tags: ['control', 'cc', 'disrupt'] },
+        { label: "Balanced with both offense and defense", tags: ['both'] },
+      ],
+    },
+    {
+      text: "Do you prefer ranged or melee combatants in the game?",
+      options: [
+        { label: "Ranged, keeping enemies at distance", tags: ['ranged', 'poke'] },
+        { label: "Melee, getting up close and personal", tags: ['melee', 'brawler'] },
+        { label: "A mix of both", tags: ['both'] },
+      ],
+    },
+    {
+      text: "Do you enjoy combo chains and complex synergies?",
+      options: [
+        { label: "Yes, I love planning intricate combos", tags: ['combo', 'trickster', 'highskill'] },
+        { label: "No, I prefer straightforward play", tags: ['consistent', 'simple'] },
+      ],
+    },
+    {
+      text: "Do you like heroes with stealth or surprise tactics?",
+      options: [
+        { label: "Yes, stealth and tricky plays are my style", tags: ['stealth', 'assassin', 'trickster'] },
+        { label: "No, I prefer to face my enemies head-on", tags: ['aggro', 'control'] },
+      ],
+    },
+    {
+      text: "Do you favor burst damage or sustained pressure?",
+      options: [
+        { label: "Burst damage to finish fights quickly", tags: ['burst', 'finisher'] },
+        { label: "Sustained pressure to wear down opponents", tags: ['poke', 'consistent', 'control'] },
+        { label: "A combination of both", tags: ['both'] },
+      ],
+    },
+    {
+      text: "Are you drawn to flashy, high-skill maneuvers or reliable consistency?",
+      options: [
+        { label: "Flashy and difficult plays that wow the crowd", tags: ['highskill', 'outplay'] },
+        { label: "Reliable, consistent tactics that always work", tags: ['consistent', 'control'] },
+        { label: "I like a bit of both", tags: ['both'] },
+      ],
+    },
+    {
+      text: "How do you feel about teamwork and support roles?",
+      options: [
+        { label: "I love playing support and enabling others", tags: ['support', 'cc', 'disrupt'] },
+        { label: "I prefer carrying the team solo", tags: ['duelist', 'assassin', 'burst'] },
+        { label: "I'm flexible and enjoy both", tags: ['both'] },
+      ],
+    },
+    {
+      text: "Do you enjoy controlling the pace and flow of the game?",
+      options: [
+        { label: "Yes, I like to dictate the match", tags: ['control', 'tempo'] },
+        { label: "No, I prefer to react and strike fast", tags: ['aggro', 'burst'] },
+      ],
+    },
+    {
+      text: "Do you like heroes with strong crowd control abilities?",
+      options: [
+        { label: "Yes, controlling opponents is key", tags: ['cc', 'control', 'disrupt'] },
+        { label: "No, I prefer direct damage", tags: ['aggro', 'burst'] },
+      ],
+    },
+    {
+      text: "Would you rather play a high-risk, high-reward style or a safe, steady style?",
+      options: [
+        { label: "High-risk, high-reward", tags: ['highskill', 'assassin', 'burst'] },
+        { label: "Safe and steady", tags: ['consistent', 'control'] },
+        { label: "Depends on the situation", tags: ['both'] },
+      ],
+    },
+  ];
+
+  // State
+  let answers = Array(QUESTIONS.length).fill(null);
+
+  // Elements
+  const form = document.getElementById('quizForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const resultsSection = document.getElementById('results');
+
+  // Render questions
+  function renderQuestions() {
+    form.innerHTML = '';
+    QUESTIONS.forEach((q, i) => {
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = `${i + 1}. ${q.text}`;
+      fieldset.appendChild(legend);
+
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+
+      q.options.forEach((opt, oi) => {
+        const id = `q${i}o${oi}`;
+        const label = document.createElement('label');
+        label.className = 'option-label';
+        label.htmlFor = id;
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `q${i}`;
+        input.id = id;
+        input.value = oi;
+        input.required = true;
+
+        input.addEventListener('change', () => {
+          answers[i] = oi;
+        });
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(opt.label));
+        optionsDiv.appendChild(label);
+      });
+
+      fieldset.appendChild(optionsDiv);
+      form.appendChild(fieldset);
+    });
+  }
+
+  // Compute scores for each legend based on selected answers
+  function computeScores() {
+    const scores = {};
+    LEGENDS.forEach(l => { scores[l.id] = 0; });
+
+    answers.forEach((optIndex, qIndex) => {
+      if (optIndex === null) return;
+      const optionTags = QUESTIONS[qIndex].options[optIndex].tags;
+      LEGENDS.forEach(legend => {
+        const legendTags = LEGEND_TAGS[legend.id] || [];
+        optionTags.forEach(tag => {
+          if (tag === 'both') {
+            scores[legend.id] += 1;
+          } else if (legendTags.includes(tag)) {
+            scores[legend.id] += 2;
+          }
+        });
+      });
+    });
+
+    // Calculate total for percentage
+    const total = Object.values(scores).reduce((a, b) => a + b, 0);
+    if (total === 0) {
+      // fallback equal distribution
+      return LEGENDS.map(l => ({ ...l, percent: 100 / LEGENDS.length }));
+    }
+
+    return LEGENDS.map(l => ({
+      ...l,
+      percent: (scores[l.id] / total) * 100
+    })).sort((a, b) => b.percent - a.percent);
+  }
+
+  // Render results
+  function renderResults(results) {
+    resultsSection.style.display = 'block';
+    resultsSection.innerHTML = `<h2>Your Riftbound Legend Match Results</h2>`;
+
+    results.forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'result-item';
+
+      const img = document.createElement('img');
+      img.src = r.img;
+      img.alt = r.name;
+      img.onerror = () => { img.src = 'https://via.placeholder.com/64x90?text=No+Image'; };
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'result-text';
+
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'result-name';
+      nameDiv.textContent = r.name;
+
+      const percentDiv = document.createElement('div');
+      percentDiv.className = 'result-percent';
+      percentDiv.textContent = `${r.percent.toFixed(1)}%`;
+
+      textDiv.appendChild(nameDiv);
+      textDiv.appendChild(percentDiv);
+
+      div.appendChild(img);
+      div.appendChild(textDiv);
+
+      resultsSection.appendChild(div);
+    });
+
+    resultsSection.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Event listeners
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    // Check all answered
+    if (answers.includes(null)) {
+      alert('Please answer all questions before submitting.');
+      return;
+    }
+    const results = computeScores();
+    renderResults(results);
+  });
+
+  resetBtn.addEventListener('click', () => {
+    answers = Array(QUESTIONS.length).fill(null);
+    renderQuestions();
+    resultsSection.style.display = 'none';
+    resultsSection.innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Initial render
+  renderQuestions();
+
+})();
+</script>
+
+</body>
+</html>
